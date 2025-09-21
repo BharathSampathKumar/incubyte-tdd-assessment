@@ -40,6 +40,22 @@ describe('Calculator', () => {
     it('should throw error for negative numbers with custom delimiter', () => {
       expect(() => calculator.add('//;\n1;-2;3')).toThrow('negative numbers not allowed -2');
     });
+
+    it('should ignore numbers above 1000', () => {
+      expect(calculator.add('2,1001')).toBe(2);
+    });
+
+    it('should ignore multiple numbers above 1000', () => {
+      expect(calculator.add('1,2,1001,2000')).toBe(3);
+    });
+
+    it('should handle numbers exactly at 1000', () => {
+      expect(calculator.add('1,1000')).toBe(1001);
+    });
+
+    it('should ignore numbers above 1000 with custom delimiter', () => {
+      expect(calculator.add('//;\n1;1001;2')).toBe(3);
+    });
   });
 
   describe('subtract', () => {
@@ -53,6 +69,14 @@ describe('Calculator', () => {
 
     it('should throw error for negative numbers', () => {
       expect(() => calculator.subtract('5,-3')).toThrow('negative numbers not allowed -3');
+    });
+
+    it('should ignore numbers above 1000', () => {
+      expect(calculator.subtract('10,1001')).toBe(10);
+    });
+
+    it('should ignore multiple numbers above 1000', () => {
+      expect(calculator.subtract('20,5,1001,2000')).toBe(15);
     });
   });
 
@@ -68,6 +92,14 @@ describe('Calculator', () => {
     it('should throw error for negative numbers', () => {
       expect(() => calculator.multiply('2,-3')).toThrow('negative numbers not allowed -3');
     });
+
+    it('should ignore numbers above 1000', () => {
+      expect(calculator.multiply('2,1001')).toBe(2);
+    });
+
+    it('should ignore multiple numbers above 1000', () => {
+      expect(calculator.multiply('2,3,1001,2000')).toBe(6);
+    });
   });
 
   describe('divide', () => {
@@ -81,6 +113,14 @@ describe('Calculator', () => {
 
     it('should throw error for negative numbers', () => {
       expect(() => calculator.divide('6,-2')).toThrow('negative numbers not allowed -2');
+    });
+
+    it('should ignore numbers above 1000', () => {
+      expect(calculator.divide('6,1001')).toBe(6);
+    });
+
+    it('should ignore multiple numbers above 1000', () => {
+      expect(calculator.divide('12,2,1001,2000')).toBe(6);
     });
   });
 });

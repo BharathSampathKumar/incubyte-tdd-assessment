@@ -53,7 +53,10 @@ export class Calculator {
       throw new Error(`negative numbers not allowed ${negativeNumbers.join(', ')}`);
     }
     
-    return numbers;
+    // Filter out numbers greater than 1000
+    const filteredNumbers = numbers.filter(num => num <= 1000);
+    
+    return filteredNumbers;
   }
 
   add(input: string): number {
