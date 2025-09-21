@@ -56,6 +56,26 @@ describe('Calculator', () => {
     it('should ignore numbers above 1000 with custom delimiter', () => {
       expect(calculator.add('//;\n1;1001;2')).toBe(3);
     });
+
+    it('should handle multiple delimiters', () => {
+      expect(calculator.add('//[;][:]\n1:2;3')).toBe(6);
+    });
+
+    it('should handle multiple delimiters with more than two', () => {
+      expect(calculator.add('//[;][:][*]\n1:2;3*4')).toBe(10);
+    });
+
+    it('should handle multiple delimiters with special characters', () => {
+      expect(calculator.add('//[**][%%]\n1**2%%3')).toBe(6);
+    });
+
+    it('should handle multiple delimiters with numbers above 1000', () => {
+      expect(calculator.add('//[;][:]\n1:1001;2')).toBe(3);
+    });
+
+    it('should throw error for negative numbers with multiple delimiters', () => {
+      expect(() => calculator.add('//[;][:]\n1:-2;3')).toThrow('negative numbers not allowed -2');
+    });
   });
 
   describe('subtract', () => {
@@ -77,6 +97,10 @@ describe('Calculator', () => {
 
     it('should ignore multiple numbers above 1000', () => {
       expect(calculator.subtract('20,5,1001,2000')).toBe(15);
+    });
+
+    it('should handle multiple delimiters', () => {
+      expect(calculator.subtract('//[;][:]\n10:3;2')).toBe(5);
     });
   });
 
@@ -100,6 +124,10 @@ describe('Calculator', () => {
     it('should ignore multiple numbers above 1000', () => {
       expect(calculator.multiply('2,3,1001,2000')).toBe(6);
     });
+
+    it('should handle multiple delimiters', () => {
+      expect(calculator.multiply('//[;][:]\n2:3;4')).toBe(24);
+    });
   });
 
   describe('divide', () => {
@@ -121,6 +149,10 @@ describe('Calculator', () => {
 
     it('should ignore multiple numbers above 1000', () => {
       expect(calculator.divide('12,2,1001,2000')).toBe(6);
+    });
+
+    it('should handle multiple delimiters', () => {
+      expect(calculator.divide('//[;][:]\n12:2;3')).toBe(2);
     });
   });
 });

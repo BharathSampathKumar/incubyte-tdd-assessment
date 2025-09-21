@@ -7,22 +7,40 @@ export class Calculator {
     let delimiter: string;
     let numbersString: string;
     
-    // Check if input starts with custom delimiter format: //[delimiter]\n[numbers...]
+    // Check if input starts with custom delimiter format: //[delimiter] or //[delim1][delim2]...
     if (input.startsWith('//')) {
       const newlineIndex = input.indexOf('\n');
       if (newlineIndex === -1) {
         throw new Error('Custom delimiter format must end with newline character');
       }
       
-      delimiter = input.substring(2, newlineIndex);
-      if (delimiter === '') {
+      const delimiterString = input.substring(2, newlineIndex);
+      if (delimiterString === '') {
         throw new Error('Custom delimiter cannot be empty');
       }
       
       numbersString = input.substring(newlineIndex + 1);
       
-      // Escape special regex characters in the delimiter
-      delimiter = delimiter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Check if it's multiple delimiters format: [delim1][delim2]...
+      if (delimiterString.startsWith('[') && delimiterString.includes('][')) {
+        // Multiple delimiters format: [delim1][delim2]...
+        const delimiterMatches = delimiterString.match(/\[([^\]]+)\]/g);
+        if (!delimiterMatches || delimiterMatches.length === 0) {
+          throw new Error('Invalid multiple delimiter format');
+        }
+        
+        // Extract delimiters and escape special regex characters
+        const delimiters = delimiterMatches.map(match => {
+          const delim = match.slice(1, -1); // Remove [ and ]
+          return delim.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        });
+        
+        // Join delimiters with | for regex OR
+        delimiter = delimiters.join('|');
+      } else {
+        // Single delimiter format: //delimiter
+        delimiter = delimiterString.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
     } else {
       // Use default delimiters: comma, space, newline, tab
       delimiter = '[,\\s\\n\\t]+';
