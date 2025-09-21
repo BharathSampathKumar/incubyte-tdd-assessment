@@ -30,17 +30,28 @@ export class Calculator {
     }
     
     // Split by delimiter and filter out empty strings
-    const numbers = numbersString
+    const numberStrings = numbersString
       .split(new RegExp(delimiter))
       .map(str => str.trim())
-      .filter(str => str !== '')
-      .map(str => {
-        const num = parseFloat(str);
-        if (isNaN(num)) {
-          throw new Error(`Invalid number: "${str}"`);
-        }
-        return num;
-      });
+      .filter(str => str !== '');
+    
+    // Check for invalid numbers and collect negative numbers
+    const negativeNumbers: string[] = [];
+    const numbers = numberStrings.map(str => {
+      const num = parseFloat(str);
+      if (isNaN(num)) {
+        throw new Error(`Invalid number: "${str}"`);
+      }
+      if (num < 0) {
+        negativeNumbers.push(str);
+      }
+      return num;
+    });
+    
+    // Throw error with all negative numbers if any found
+    if (negativeNumbers.length > 0) {
+      throw new Error(`negative numbers not allowed ${negativeNumbers.join(', ')}`);
+    }
     
     return numbers;
   }

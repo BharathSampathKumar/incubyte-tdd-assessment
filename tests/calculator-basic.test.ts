@@ -28,6 +28,18 @@ describe('Calculator', () => {
     it('should handle custom delimiter', () => {
       expect(calculator.add('//;\n1;2;3')).toBe(6);
     });
+
+    it('should throw error for negative numbers', () => {
+      expect(() => calculator.add('2,-3')).toThrow('negative numbers not allowed -3');
+    });
+
+    it('should throw error for multiple negative numbers', () => {
+      expect(() => calculator.add('-1,-2')).toThrow('negative numbers not allowed -1, -2');
+    });
+
+    it('should throw error for negative numbers with custom delimiter', () => {
+      expect(() => calculator.add('//;\n1;-2;3')).toThrow('negative numbers not allowed -2');
+    });
   });
 
   describe('subtract', () => {
@@ -37,6 +49,10 @@ describe('Calculator', () => {
 
     it('should handle single number', () => {
       expect(calculator.subtract('5')).toBe(5);
+    });
+
+    it('should throw error for negative numbers', () => {
+      expect(() => calculator.subtract('5,-3')).toThrow('negative numbers not allowed -3');
     });
   });
 
@@ -48,6 +64,10 @@ describe('Calculator', () => {
     it('should multiply by zero correctly', () => {
       expect(calculator.multiply('5,0')).toBe(0);
     });
+
+    it('should throw error for negative numbers', () => {
+      expect(() => calculator.multiply('2,-3')).toThrow('negative numbers not allowed -3');
+    });
   });
 
   describe('divide', () => {
@@ -57,6 +77,10 @@ describe('Calculator', () => {
 
     it('should throw error when dividing by zero', () => {
       expect(() => calculator.divide('5,0')).toThrow('Division by zero is not allowed');
+    });
+
+    it('should throw error for negative numbers', () => {
+      expect(() => calculator.divide('6,-2')).toThrow('negative numbers not allowed -2');
     });
   });
 });
